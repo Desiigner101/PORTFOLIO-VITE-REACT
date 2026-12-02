@@ -15,8 +15,8 @@
     body {
         font-family: "Calibri", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
         color: var(--ink);
-        line-height: 1.34;
-        font-size: 13px;
+        line-height: 1.26;
+        font-size: 12px;
         background: #f4f5f7;
         padding: 24px;
     }
@@ -24,7 +24,7 @@
         max-width: 800px;
         margin: 0 auto;
         background: #fff;
-        padding: 34px 44px;
+        padding: 28px 40px;
         box-shadow: 0 2px 20px rgba(0,0,0,0.08);
     }
 
@@ -32,10 +32,10 @@
     header {
         text-align: center;
         border-bottom: 2px solid var(--accent);
-        padding-bottom: 12px; margin-bottom: 15px;
+        padding-bottom: 9px; margin-bottom: 11px;
     }
     header h1 {
-        font-size: 29px; font-weight: 700; color: var(--ink);
+        font-size: 26px; font-weight: 700; color: var(--ink);
         letter-spacing: 2.5px; text-transform: uppercase;
     }
     header .role {
@@ -78,15 +78,22 @@
     .skills-grid .cat { font-weight: 700; font-size: 12.5px; }
     .skills-grid .list { color: var(--muted); }
 
+    /* Two-column grid for secondary projects (uses horizontal space) */
+    .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+    .proj-grid .entry { margin-bottom: 0; }
+    .proj-compact .entry-title { font-size: 12.5px; }
+    .proj-compact .entry-date { font-size: 11px; }
+
     section:last-child { margin-bottom: 0; }
     section:last-child h2 { margin-bottom: 5px; }
 
     a.link { color: var(--accent); text-decoration: none; }
 
     @media print {
-        body { background: #fff; padding: 0; font-size: 12.5px; }
+        body { background: #fff; padding: 0; font-size: 11.5px; line-height: 1.24; }
         .page { box-shadow: none; max-width: 100%; padding: 0; }
-        @page { margin: 11mm 13mm; size: A4; }
+        @page { margin: 10mm 12mm; size: A4; }
+        section { page-break-inside: avoid; }
     }
 </style>
 </head>
@@ -198,42 +205,55 @@
             <p class="tags">Python &bull; TensorFlow &bull; Keras &bull; LSTM &bull; MediaPipe &bull; OpenCV &bull; NumPy &bull; TensorFlow Lite &bull; Kotlin &bull; Vosk</p>
         </div>
 
-        <div class="entry">
-            <div class="entry-head">
-                <div class="entry-title">QuickInvoice: Web &amp; Mobile Invoicing Platform</div>
-                <div class="entry-date">Systems Integration</div>
+        <div class="proj-grid proj-compact">
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">QuickInvoice</div>
+                    <div class="entry-date">Systems Integration</div>
+                </div>
+                <p class="desc">
+                    Full-stack invoicing with 10 templates, email/PDF generation, and Stripe
+                    subscriptions. React + Vite web and native Kotlin (MVP) Android, on a Spring
+                    Boot + MongoDB Atlas API.
+                </p>
+                <p class="tags">React • Vite • Kotlin • Spring Boot • MongoDB • Stripe</p>
             </div>
-            <p class="desc">
-                Full-stack invoice management with 10 customizable templates, email/PDF generation,
-                and Stripe-powered subscriptions. React + Vite web client and a native Kotlin (MVP)
-                Android app, both backed by a Spring Boot + MongoDB Atlas API.
-            </p>
-            <p class="tags">React • Vite • Kotlin • Spring Boot • MongoDB • Stripe • REST API</p>
-        </div>
 
-        <div class="entry">
-            <div class="entry-head">
-                <div class="entry-title">EquiTrack: Financial Tracking Web App</div>
-                <div class="entry-date">Full-Stack</div>
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">EquiTrack</div>
+                    <div class="entry-date">Full-Stack</div>
+                </div>
+                <p class="desc">
+                    Responsive financial-tracking app with interactive dashboards, visualizations,
+                    and dynamic filters. React + Vite frontend, Spring Boot backend, PostgreSQL.
+                </p>
+                <p class="tags">Spring Boot • React • Vite • Java • PostgreSQL</p>
             </div>
-            <p class="desc">
-                A responsive financial-tracking application with interactive dashboards,
-                visualizations, and dynamic filters. React + Vite frontend with a Spring Boot
-                backend and PostgreSQL.
-            </p>
-            <p class="tags">Spring Boot • React • Vite • Java • PostgreSQL • REST API</p>
-        </div>
 
-        <div class="entry">
-            <div class="entry-head">
-                <div class="entry-title">Stunotes: Student Productivity Platform</div>
-                <div class="entry-date">Full-Stack</div>
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">Stunotes</div>
+                    <div class="entry-date">Full-Stack</div>
+                </div>
+                <p class="desc">
+                    Student productivity app for tasks, deadlines, and notes with assignment
+                    tracking and reminders. Django backend with cloud media storage.
+                </p>
+                <p class="tags">Django • Python • JavaScript • Supabase • Cloudinary</p>
             </div>
-            <p class="desc">
-                A web app for managing academic tasks, deadlines, and notes, with assignment
-                tracking, class notes, and reminders. Django backend with cloud media storage.
-            </p>
-            <p class="tags">Django • Python • JavaScript • REST API • Supabase • Cloudinary</p>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">GenBuild POS</div>
+                    <div class="entry-date">Full-Stack &amp; Mobile</div>
+                </div>
+                <p class="desc">
+                    Retail billing / point-of-sale system with a React + Spring Boot web app and a
+                    native Kotlin Android build, developed from an original Figma design.
+                </p>
+                <p class="tags">React • Spring Boot • Kotlin • Figma • REST API</p>
+            </div>
         </div>
     </section>
 
@@ -260,11 +280,17 @@
 
     <!-- ===== CERTIFICATIONS ===== -->
     <section>
-        <h2>Certifications &amp; Interests</h2>
-        <p class="desc" style="margin-top:0;">
-            <strong>CMAS Open Water Scuba Diver</strong> (2023) &nbsp;&bull;&nbsp; Interests: mobile &amp; ML
-            application development, PC building, athletics, and the outdoors.
-        </p>
+        <h2>Certifications</h2>
+        <div class="skills-grid">
+            <div class="cat">AWS</div>
+            <div class="list">AWS Academy Graduate &ndash; Cloud Foundations (2026) &nbsp;&bull;&nbsp; EC2, RDS, S3, VPC</div>
+
+            <div class="cat">Programming</div>
+            <div class="list">CITU Java Object-Oriented Programming Certification &ndash; CodeChum (2025)</div>
+
+            <div class="cat">Other</div>
+            <div class="list">CMAS Open Water Scuba Diver (2023)</div>
+        </div>
     </section>
 
 </div>
