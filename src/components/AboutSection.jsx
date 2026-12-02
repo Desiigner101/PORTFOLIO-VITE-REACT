@@ -1,4 +1,4 @@
-import { BrainCircuit, Globe, GraduationCap, Laptop2 } from "lucide-react";
+import { BrainCircuit, Globe, GraduationCap, Laptop2, Award } from "lucide-react";
 import { useCountUp } from "../lib/useCountUp";
 
 // A single stat that counts up from 0 to its value when scrolled into view.
@@ -15,6 +15,11 @@ const StatCard = ({ value, label }) => {
 };
 
 const cards = [
+    {
+        icon: Award,
+        title: "Best Presenters — ICEEL 2026, Tokyo",
+        desc: "Awarded at the International Conference on Education and E-Learning for presenting AkAI, our two-way Filipino Sign Language research.",
+    },
     {
         icon: BrainCircuit,
         title: "Machine Learning",
@@ -40,8 +45,8 @@ const cards = [
 const stats = [
     { value: "10+", label: "Projects Built" },
     { value: "1", label: "Published App" },
+    { value: "1", label: "Int'l Award (ICEEL)" },
     { value: "4th", label: "Year BSIT" },
-    { value: "20+", label: "Technologies" },
 ];
 
 export const AboutSection = () => {
@@ -77,7 +82,9 @@ export const AboutSection = () => {
                             software, from full-stack web apps to native mobile applications. My
                             capstone, AkAI, dives into machine learning to recognize Filipino Sign
                             Language, strengthening my foundation in both engineering and analytical
-                            problem-solving.
+                            problem-solving. I presented this research at the 2026 International
+                            Conference on Education and E-Learning (ICEEL) in Tokyo, where our team
+                            was awarded Best Presenters.
                         </p>
 
                         <p className="text-muted-foreground leading-relaxed">
