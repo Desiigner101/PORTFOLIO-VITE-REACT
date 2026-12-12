@@ -32,13 +32,6 @@ export const HeroSection = () => {
                         Available for opportunities
                     </div>
 
-                    {/* Award badge */}
-                    <div className="flex justify-center opacity-0 animate-fade-in">
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 backdrop-blur-sm text-sm font-medium text-amber-600 dark:text-amber-400">
-                            🏆 Best Presenters &mdash; ICEEL 2026, Tokyo
-                        </div>
-                    </div>
-
                     {/* Name & role */}
                     <div className="space-y-3 opacity-0 animate-fade-in-delay-1">
                         <p className="text-muted-foreground text-lg">Hi, I&apos;m</p>
@@ -71,7 +64,7 @@ export const HeroSection = () => {
                             Get In Touch
                         </a>
                         <a
-                            href="/resume.pdf"
+                            href="/Kervin_Gino_Sarsonas_Resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-6 py-2.5 rounded-full border border-border hover:border-primary text-foreground hover:text-primary transition-all duration-300 inline-flex items-center gap-2 font-medium"

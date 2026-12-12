@@ -5,6 +5,7 @@ import { HeroSection } from "../components/HeroSection"
 import { AboutSection } from "../components/AboutSection"
 import { SkillsSection } from "../components/SkillsSection"
 import { ProjectsSections } from "../components/ProjectsSection"
+import { CertificationsSection } from "../components/CertificationsSection"
 import { ContactSection } from "../components/ContactSection"
 import { Footer } from "../components/Footer"
 import { ScrollProgress } from "../components/ScrollProgress"
@@ -33,6 +34,7 @@ export const Home = () => {
                 <AboutSection />
                 <SkillsSection />
                 <ProjectsSections />
+                <CertificationsSection />
                 <ContactSection />
             </main>
 

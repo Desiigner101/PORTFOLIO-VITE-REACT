@@ -104,7 +104,7 @@ export const AboutSection = () => {
                                 Get In Touch
                             </a>
                             <a
-                                href="/resume.pdf"
+                                href="/Kervin_Gino_Sarsonas_Resume.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="px-6 py-2.5 rounded-full border border-border hover:border-primary text-foreground hover:text-primary transition-all duration-300 font-medium inline-flex items-center justify-center"

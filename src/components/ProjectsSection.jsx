@@ -5,17 +5,16 @@ const projects = [
     {
         id: 1,
         title: "AkAI: Filipino Sign Language Assistant",
-        description: "My capstone project (IT332). A two-way Filipino Sign Language communication assistant that bridges conversations between Deaf and hearing users on a single device, combining real-time sign-to-text recognition with speech-to-text into a shared conversation thread. Fully offline and live on Google Play.",
-        image: "/projects/akai.png",
+        description: "A published Android app that lets Deaf and hearing users hold a two-way conversation on one phone, no internet required. It fuses on-device sign-to-text recognition (a custom LSTM model over MediaPipe hand and pose landmarks) with offline speech-to-text (Vosk) into a single shared conversation thread. I built the Android inference pipeline and integrated the TensorFlow Lite model for real-time, fully offline use. Live on Google Play; awarded Best Presenter at ICEEL 2026, Tokyo.",
+        image: "/projects/akai_logo.png",
         tags: ["Kotlin", "TensorFlow", "MediaPipe", "Vosk", "Offline", "Speech-to-Text"],
-        demoUrl: "#",
+        playUrl: "https://play.google.com/store/apps/details?id=com.akai&pcampaignid=web_share",
         githubUrl: "https://github.com/Desiigner101/AkAI-Android",
-        apkUrl: "https://github.com/Desiigner101/AkAI-Android/releases/latest/download/akai.apk",
     },
     {
         id: 2,
         title: "AkAI LSTM Recognition Model",
-        description: "The deep-learning core of AkAI, an LSTM-based model that classifies Filipino Sign Language gestures in near real-time. Built with TensorFlow/Keras and MediaPipe for hand and pose landmark extraction, and rigorously evaluated with a signer-independent (leave-one-signer-out) split for honest, real-world accuracy.",
+        description: "The deep-learning core behind AkAI: an LSTM that classifies Filipino Sign Language gestures from MediaPipe hand and pose landmarks in near real time. I designed the full pipeline, keypoint extraction, data augmentation, training, and TensorFlow Lite conversion for mobile, and validated it with a signer-independent (leave-one-signer-out) split so the reported accuracy reflects real unseen signers, not memorized data. Trained on a custom-recorded FSL dataset.",
         image: "/projects/akai_model.png",
         tags: ["Python", "TensorFlow", "Keras", "MediaPipe", "LSTM", "OpenCV"],
         demoUrl: "#",
@@ -25,7 +24,7 @@ const projects = [
     {
         id: 3,
         title: "Quick Invoice Web App",
-        description: "A full-stack invoice management web app built for Systems Integration (IT342). Users can create, edit, and manage invoices with 10 customizable templates, send them via email as PDFs, and unlock premium features through Stripe-powered subscriptions. Powered by a React + Vite frontend and a Spring Boot + MongoDB Atlas backend.",
+        description: "A full-stack SaaS invoicing platform: create and manage invoices from 10 customizable templates, generate branded PDFs, email them to clients, and unlock premium tiers through Stripe subscriptions and webhooks. Built on a React + Vite frontend talking to a Spring Boot REST API backed by MongoDB Atlas, with secure auth and payment-state handling end to end. Deployed and live.",
         image: "/projects/quickinvoice_web.png",
         tags: ["React", "Vite", "Spring Boot", "MongoDB", "Stripe", "REST API"],
         demoUrl: "https://invoice-gen-beige.vercel.app/",
@@ -34,7 +33,7 @@ const projects = [
     {
         id: 4,
         title: "Quick Invoice Mobile",
-        description: "The Android companion to the QuickInvoice web app, built natively in Kotlin using MVP architecture. Features full invoice CRUD, 10 HTML invoice templates, email/PDF generation, and Stripe-powered subscription payments, all backed by the same Spring Boot + MongoDB Atlas API.",
+        description: "The native Android companion to QuickInvoice, built in Kotlin on a clean MVP architecture. Full invoice CRUD, 10 HTML templates, PDF/email generation, and Stripe subscription payments, all consuming the same Spring Boot + MongoDB Atlas API as the web app via Retrofit. Shows I can ship one product across both web and mobile against a shared backend.",
         image: "/projects/quickinvoice_mobile.png",
         tags: ["Kotlin", "Android Studio", "Spring Boot", "Stripe", "Retrofit", "REST API"],
         githubUrl: "https://github.com/Desiigner101/QUICKINVOICE-MOBILE",
@@ -44,7 +43,7 @@ const projects = [
     {
         id: 5,
         title: "EquiTrack",
-        description: "A full-stack financial-tracking web application powered by React & Vite on the frontend and Spring Boot on the backend. Features interactive dashboards, detailed visualizations, dynamic filters, and a sleek, responsive UI.",
+        description: "A full-stack personal-finance tracker that turns raw transactions into insight: interactive dashboards, data visualizations, and dynamic filters that let users slice their spending in real time. React + Vite frontend, Spring Boot REST API, and a PostgreSQL data layer, with a clean, responsive UI. Deployed and live.",
         image: "/projects/Equitrack.png",
         tags: ["Spring Boot", "React", "Vite", "Java", "REST API", "PostgreSQL"],
         demoUrl: "https://equitrack-webapp.vercel.app/",
@@ -53,7 +52,7 @@ const projects = [
     {
         id: 6,
         title: "Stunotes",
-        description: "A full-stack web application designed to help students manage academic tasks, deadlines, and notes in one platform. It allows users to create, edit, and track assignments, add class notes, and receive reminders for important school activities.",
+        description: "A student productivity platform that unifies assignments, deadlines, and class notes in one place, with reminders so nothing slips. Built with a Django REST backend, a JavaScript frontend, Supabase for data, and Cloudinary for media uploads. A team project where I contributed to the backend API and task-tracking features.",
         image: "/projects/stunotes.png",
         tags: ["Django", "Python", "Javascript", "REST API", "Cloudinary", "SupaBase"],
         demoUrl: "https://csit-327-g8-stunotes.vercel.app/",
@@ -62,7 +61,7 @@ const projects = [
     {
         id: 7,
         title: "GenBuild POS v1.0",
-        description: "A student-built Retail Billing Software inspired by my GenBuild app and Figma designs, my first ever POS system using React.js & Spring Boot, made as a humble step in learning full-stack development.",
+        description: "A retail billing / point-of-sale system and my first full-stack build pairing a React frontend with a Spring Boot REST API. Handles products, transactions, and billing flows end to end. The project where I first connected a real frontend to a backend API, the foundation everything after it was built on.",
         image: "/projects/genbuild_version1.png",
         tags: ["Django", "Python", "Javascript", "REST API"],
         githubUrl: "https://github.com/Desiigner101/GENBUILD-POS",
@@ -71,7 +70,7 @@ const projects = [
     {
         id: 8,
         title: "GenBuild: Android Mobile App",
-        description: "Final project for Mobile Development class, developed independently using Kotlin in Android Studio. This project marked my first solo application build and a key step in strengthening my mobile development skills.",
+        description: "My first solo Android application, built independently in Kotlin for Mobile Development class and translated directly from my own Figma mockups. Shipping a full app end to end on my own is where my native-mobile skills, later used in AkAI and QuickInvoice Mobile, started.",
         image: "/projects/MOBILE_APP_PROJECT3.png",
         tags: ["Kotlin", "Android Studio", "GitHub"],
         githubUrl: "https://github.com/Desiigner101/GenBuild",
@@ -80,7 +79,7 @@ const projects = [
     {
         id: 9,
         title: "GenBuild: Figma Mockup Design",
-        description: "A mockup design for my Platform-based Development class project made using Figma, and is very useful for my sequel project integrating the design into my mobile app project.",
+        description: "The complete Figma UI/UX mockup and interactive prototype for GenBuild, designed before a single line of code. I later built the Android app directly from these screens, so this is the design half of a design-to-development workflow I took end to end.",
         image: "/projects/FIGMA_PROJECT_GENBUILD.png",
         tags: ["Figma", "Canva"],
         demoUrl: "https://www.figma.com/proto/qKyHBP0uGtCZ8kGh8rk4FB/Mobile-App--GenBuild-?t=QnitkeHVnKmX60gI-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&node-id=89-452&starting-point-node-id=89%3A452",
@@ -89,8 +88,8 @@ const projects = [
     },
     {
         id: 10,
-        title: "Object-Oriented Programming 2 Project",
-        description: "An OOP2 finals project made with friends (Daniel, Sophia, Ashley, Michelle) using IntelliJ and Java, with libGDX as the game framework.",
+        title: "Vortex: Java Game (OOP2 Finals)",
+        description: "A desktop game built in Java with the libGDX framework as our OOP2 finals, developed as a team (Daniel, Sophia, Ashley, Michelle, and me). A hands-on application of core OOP principles, inheritance, polymorphism, and game-loop design, in a real codebase rather than textbook exercises.",
         image: "/projects/OOP2_PROJECT_VORTEX1.png",
         tags: ["IntelliJ", "Java", "GitHub", "libGDX"],
         githubUrl: "https://github.com/Desiigner101/Vortex",
@@ -203,14 +202,24 @@ export const ProjectsSections = () => {
                                     )}
 
                                     <div className="flex gap-2 pt-3 border-t border-border/30 mt-auto">
-                                        {project.apkUrl ? (
+                                        {project.playUrl ? (
+                                            <a
+                                                href={project.playUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-primary/10 hover:bg-primary/20 text-primary rounded-lg transition-all duration-200"
+                                            >
+                                                <Download size={13} />
+                                                Get on Google Play
+                                            </a>
+                                        ) : project.apkUrl ? (
                                             <a
                                                 href={project.apkUrl}
                                                 download
                                                 className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-primary/10 hover:bg-primary/20 text-primary rounded-lg transition-all duration-200"
                                             >
                                                 <Download size={13} />
-                                                Get APK
+                                                Download Now
                                             </a>
                                         ) : !project.hideDemo ? (
                                             <a
@@ -277,7 +286,17 @@ export const ProjectsSections = () => {
                                         )}
 
                                         <div className="flex gap-3 mt-auto">
-                                            {project.apkUrl ? (
+                                            {project.playUrl ? (
+                                                <a
+                                                    href={project.playUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary/10 hover:bg-primary/20 text-primary rounded-lg transition-all duration-200"
+                                                >
+                                                    <Download size={14} />
+                                                    Get on Google Play
+                                                </a>
+                                            ) : project.apkUrl ? (
                                                 <a
                                                     href={project.apkUrl}
                                                     download
