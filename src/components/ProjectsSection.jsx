@@ -119,10 +119,10 @@ export const ProjectsSections = () => {
     const [viewMode, setViewMode] = useState("grid")
 
     return (
-        <section id="projects" className="py-24 px-4 relative">
+        <section id="projects" className="py-16 md:py-24 px-4 relative">
             <div className="container mx-auto max-w-7xl">
 
-                <div className="text-center mb-16 reveal">
+                <div className="text-center mb-10 md:mb-16 reveal">
                     <p className="section-label mb-3">What I&apos;ve Built</p>
                     <h2 className="text-3xl md:text-5xl font-bold mb-4">
                         Featured <span className="text-primary">Projects</span>

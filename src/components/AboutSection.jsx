@@ -1,4 +1,3 @@
-import { BrainCircuit, Globe, GraduationCap, Laptop2, Award } from "lucide-react";
 import { useCountUp } from "../lib/useCountUp";
 
 // A single stat that counts up from 0 to its value when scrolled into view.
@@ -14,31 +13,37 @@ const StatCard = ({ value, label }) => {
     );
 };
 
-const cards = [
+// My journey, newest at the bottom so it reads as forward motion.
+const timeline = [
     {
-        icon: Award,
-        title: "Best Presenters — ICEEL 2026, Tokyo",
-        desc: "Awarded at the International Conference on Education and E-Learning for presenting AkAI, our two-way Filipino Sign Language research.",
+        year: "2024",
+        title: "Started building for real",
+        desc: "Moved from coursework to shipping full-stack web and mobile apps end to end.",
     },
     {
-        icon: BrainCircuit,
-        title: "Machine Learning",
-        desc: "Building AkAI, an LSTM-based Filipino Sign Language recognition model with TensorFlow and MediaPipe.",
+        year: "2025",
+        title: "Went deep on machine learning",
+        desc: "Began my capstone: an LSTM Filipino Sign Language model with TensorFlow and MediaPipe.",
     },
     {
-        icon: Laptop2,
-        title: "Full-Stack & Mobile",
-        desc: "I enjoy building full-stack web and native mobile apps, from concept to deployment.",
+        year: "2026",
+        title: "AkAI, live on Google Play",
+        desc: "Shipped the on-device sign-language assistant from trained model to published Android app.",
     },
     {
-        icon: GraduationCap,
-        title: "Academic Journey",
-        desc: "Every challenge and milestone has shaped me into who I am today.",
+        year: "2026",
+        title: "Best Presenters, Tokyo",
+        desc: "Presented AkAI at ICEEL 2026 and our team was recognized as Best Presenters.",
     },
     {
-        icon: Globe,
-        title: "Teamwork & Collaboration",
-        desc: "Sharing ideas and building something greater together is where I thrive.",
+        year: "2026",
+        title: "AWS Academy certified",
+        desc: "Earned Cloud Foundations, Cloud Architecting, and Generative AI badges.",
+    },
+    {
+        year: "Now",
+        title: "Looking for my first role",
+        desc: "Seeking an internship in machine learning, software, or backend engineering.",
     },
 ];
 
@@ -51,10 +56,10 @@ const stats = [
 
 export const AboutSection = () => {
     return (
-        <section id="about" className="py-24 px-4 relative">
+        <section id="about" className="py-16 md:py-24 px-4 relative">
             <div className="container mx-auto max-w-5xl">
 
-                <div className="text-center mb-16 reveal">
+                <div className="text-center mb-10 md:mb-16 reveal">
                     <p className="section-label mb-3">Who I Am</p>
                     <h2 className="text-3xl md:text-4xl font-bold">
                         About <span className="text-primary">Me</span>
@@ -68,33 +73,62 @@ export const AboutSection = () => {
                     ))}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch">
 
                     {/* Bio */}
-                    <div className="space-y-5 reveal">
-                        <h3 className="text-xl font-semibold">
-                            Passionate IT Student &amp; Technology Fanatic
-                        </h3>
+                    <div className="space-y-5 reveal text-left flex flex-col">
+                        {/* Intro */}
+                        <div>
+                            <p className="text-sm text-muted-foreground mb-1">Hi, I&apos;m</p>
+                            <h3 className="text-2xl font-bold">
+                                Kervin Gino <span className="text-primary">Sarsonas</span>
+                            </h3>
+                            <p className="text-sm text-muted-foreground mt-1">
+                                Machine Learning Enthusiast, Software &amp; Backend Engineer
+                            </p>
+                        </div>
+
+                        {/* Quick facts */}
+                        <div className="flex flex-wrap gap-2">
+                            {[
+                                "4th-year BSIT",
+                                "Cebu Institute of Technology - University",
+                                "Based in Cebu City, PH",
+                                "Open to internships",
+                            ].map((fact) => (
+                                <span
+                                    key={fact}
+                                    className="inline-flex items-center rounded-full border border-border bg-card/40 px-3 py-1 text-xs text-foreground/80"
+                                >
+                                    {fact}
+                                </span>
+                            ))}
+                        </div>
 
                         <p className="text-muted-foreground leading-relaxed">
-                            As a 4th-year student pursuing a Bachelor of Science in Information
-                            Technology, I have developed a strong passion for building real-world
-                            software, from full-stack web apps to native mobile applications. My
-                            capstone, AkAI, dives into machine learning to recognize Filipino Sign
-                            Language, strengthening my foundation in both engineering and analytical
-                            problem-solving. I presented this research at the 2026 International
-                            Conference on Education and E-Learning (ICEEL) in Tokyo, where our team
-                            was awarded Best Presenters.
+                            I am a passionate IT student who loves turning ideas into real, working
+                            software. It started with a simple question: could I build something people
+                            would actually use? That curiosity pulled me from my first clumsy full-stack
+                            app into the deep end of machine learning, where I spent months training,
+                            breaking, and retraining models until they finally worked.
                         </p>
 
                         <p className="text-muted-foreground leading-relaxed">
-                            Outside academics, I value balance and growth beyond the digital space.
-                            I enjoy stepping out of my comfort zone, exploring nature, and embracing
-                            new experiences. I dedicate time to physical fitness, being deeply fond
-                            of athletics and maintaining an active lifestyle.
+                            That obsession became AkAI, an on-device Filipino Sign Language assistant
+                            now live on Google Play. Building it taught me both halves of my craft:
+                            the ML side of designing and validating a real model, and the engineering
+                            side of serving it reliably. It also took our team to Tokyo, where we were
+                            recognized as Best Presenters at an international conference.
                         </p>
 
-                        <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                        <p className="text-muted-foreground leading-relaxed">
+                            Today I focus on machine learning, software, and backend engineering, the
+                            layers where ideas quietly turn into systems that work. Away from the
+                            screen, I build PCs, hit the gym, and join environmental clean-up drives,
+                            because the best debugging usually happens away from the keyboard.
+                        </p>
+
+                        <div className="flex flex-col sm:flex-row gap-3 pt-2 mt-auto">
                             <a
                                 href="https://www.facebook.com/gino.sarsonas"
                                 target="_blank"
@@ -114,21 +148,19 @@ export const AboutSection = () => {
                         </div>
                     </div>
 
-                    {/* Cards */}
-                    <div className="grid grid-cols-1 gap-4 reveal reveal-delay-1">
-                        {cards.map(({ icon: Icon, title, desc }) => (
-                            <div key={title} className="gradient-border p-5 card-hover">
-                                <div className="flex items-start gap-4">
-                                    <div className="p-2.5 rounded-lg bg-primary/10 flex-shrink-0">
-                                        <Icon className="h-5 w-5 text-primary" />
-                                    </div>
-                                    <div className="text-left">
-                                        <h4 className="font-semibold mb-1">{title}</h4>
-                                        <p className="text-muted-foreground text-sm leading-relaxed">{desc}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
+                    {/* Journey timeline */}
+                    <div className="reveal reveal-delay-1 text-left">
+                        <h3 className="text-xl font-semibold mb-6">My journey so far</h3>
+                        <ol className="relative border-l border-border ml-2">
+                            {timeline.map((item, i) => (
+                                <li key={i} className="relative pl-6 pb-7 last:pb-0">
+                                    <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-background" />
+                                    <p className="text-xs font-semibold text-primary mb-0.5">{item.year}</p>
+                                    <h4 className="font-semibold leading-snug">{item.title}</h4>
+                                    <p className="text-muted-foreground text-sm leading-relaxed mt-0.5">{item.desc}</p>
+                                </li>
+                            ))}
+                        </ol>
                     </div>
 
                 </div>

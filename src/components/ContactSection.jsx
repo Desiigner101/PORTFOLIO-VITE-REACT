@@ -78,7 +78,7 @@ export const ContactSection = () => {
     };
 
     return (
-        <section id="contacts" className="py-24 px-4 relative bg-secondary/30 overflow-hidden">
+        <section id="contacts" className="py-16 md:py-24 px-4 relative bg-secondary/30 overflow-hidden">
             {/* ambient glow */}
             <div className="glow-orb w-[26rem] h-[26rem] bg-primary/10 -top-20 -right-20 animate-float pointer-events-none" />
 

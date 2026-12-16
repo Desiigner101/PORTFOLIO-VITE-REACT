@@ -50,10 +50,10 @@ const certs = [
 
 export const CertificationsSection = () => {
     return (
-        <section id="certifications" className="py-24 px-4 relative">
+        <section id="certifications" className="py-16 md:py-24 px-4 relative">
             <div className="container mx-auto max-w-5xl">
 
-                <div className="text-center mb-16 reveal">
+                <div className="text-center mb-10 md:mb-16 reveal">
                     <p className="section-label mb-3">Recognition</p>
                     <h2 className="text-3xl md:text-5xl font-bold mb-4">
                         Awards &amp; <span className="text-primary">Certifications</span>

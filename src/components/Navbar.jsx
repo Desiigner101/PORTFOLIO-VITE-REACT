@@ -9,6 +9,7 @@ const navItems = [
     {name: "Skills", href: "#skills"},
     {name: "Projects", href: "#projects"},
     {name: "Awards", href: "#certifications"},
+    {name: "Hobbies", href: "#hobbies"},
     {name: "Contacts", href: "#contacts"}
 ]
 
@@ -66,15 +67,15 @@ export const Navbar = () => {
 
     return (
         <>
-        <nav 
+        <nav
         className={cn(
-            "fixed top-0 left-0 right-0 w-full z-40 transition-all duration-300",
-            isScrolled 
-                ? "py-4 bg-background/95 backdrop-blur-md shadow-lg border-b border-border/40" 
-                : "py-5 bg-background/80 backdrop-blur-md border-b border-border/20"
+            "fixed left-1/2 -translate-x-1/2 z-40 transition-all duration-300 w-[calc(100%-1.5rem)] max-w-5xl rounded-2xl border backdrop-blur-xl",
+            isScrolled
+                ? "top-3 py-2.5 bg-card/70 border-primary/20 shadow-xl shadow-primary/5"
+                : "top-5 py-3.5 bg-card/40 border-white/10"
          )}
          >
-            <div className="container mx-auto px-4">
+            <div className="px-4 sm:px-6">
                 <div className="flex items-center justify-between">
                     {/*mobile nav navbar - moved to left*/}
                     <button 

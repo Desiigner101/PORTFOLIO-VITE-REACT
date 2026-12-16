@@ -204,9 +204,53 @@
   }
 }
 
+/* Flip card — a reliable crossfade swap between a front (demo) and back
+   (explanation). Avoids 3D backface tricks, which break on cards that have
+   their own stacking context (backdrop-blur, pseudo-element borders). The
+   visible face is in normal flow and sets the height; the hidden face is
+   absolutely overlaid and faded out, so it never shows through. */
+.flip-card {
+  position: relative;
+}
+.flip-inner {
+  position: relative;
+}
+.flip-face {
+  transition: opacity 0.35s ease;
+}
+/* the turned-away face is overlaid and hidden */
+.flip-card:not(.is-flipped) .flip-back,
+.flip-card.is-flipped .flip-front {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* the active face is in normal flow and fully visible */
+.flip-card:not(.is-flipped) .flip-front,
+.flip-card.is-flipped .flip-back {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+}
+
 #root {
   max-width: 100%;
   margin: 0 auto;
   padding: 0;
   text-align: center;
+}
+
+/* keep anchored sections clear of the floating navbar on jump-to */
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+/* smoother anchor scrolling site-wide */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -52,10 +52,10 @@ export const SkillsSection = () => {
     );
 
     return (
-        <section id="skills" className="py-24 px-4 relative bg-secondary/30">
+        <section id="skills" className="py-16 md:py-24 px-4 relative bg-secondary/30">
             <div className="container mx-auto max-w-4xl">
 
-                <div className="text-center mb-16 reveal">
+                <div className="text-center mb-10 md:mb-16 reveal">
                     <p className="section-label mb-3">What I Work With</p>
                     <h2 className="text-3xl md:text-4xl font-bold">
                         My <span className="text-primary">Skills</span>

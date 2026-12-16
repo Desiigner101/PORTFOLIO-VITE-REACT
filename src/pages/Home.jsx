@@ -1,8 +1,12 @@
 import { ThemeToggle } from "../components/ThemeToggle"
-import { StartBackground } from "../components/StarBackground"
+import { NeuralBackground } from "../components/NeuralBackground"
 import { Navbar } from "../components/Navbar"
 import { HeroSection } from "../components/HeroSection"
+import { FocusSection } from "../components/FocusSection"
+import { LiveMLDemo } from "../components/LiveMLDemo"
+import { NeuralPlayground } from "../components/NeuralPlayground"
 import { AboutSection } from "../components/AboutSection"
+import { HobbiesSection } from "../components/HobbiesSection"
 import { SkillsSection } from "../components/SkillsSection"
 import { ProjectsSections } from "../components/ProjectsSection"
 import { CertificationsSection } from "../components/CertificationsSection"
@@ -23,7 +27,7 @@ export const Home = () => {
             <ThemeToggle />
 
             {/* Background Effects */}
-            <StartBackground />
+            <NeuralBackground />
 
             {/* Navbar */}
             <Navbar />
@@ -31,10 +35,14 @@ export const Home = () => {
             {/* Main Content */}
             <main>
                 <HeroSection />
+                <FocusSection />
+                <LiveMLDemo />
+                <NeuralPlayground />
                 <AboutSection />
                 <SkillsSection />
                 <ProjectsSections />
                 <CertificationsSection />
+                <HobbiesSection />
                 <ContactSection />
             </main>
 

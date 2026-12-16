@@ -34,20 +34,22 @@ export const HeroSection = () => {
                     {/* Name & role */}
                     <div className="space-y-3 opacity-0 animate-fade-in-delay-1">
                         <p className="text-muted-foreground text-lg">Hi, I&apos;m</p>
-                        <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
+                        <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight">
                             <span className="text-foreground">Gino </span>
                             <span className="text-gradient">Sarsonas</span>
                         </h1>
-                        <p className="text-lg md:text-xl text-muted-foreground font-light">
-                            Mobile &amp; Full-Stack Developer &middot; ML Enthusiast
+                        <p className="text-base sm:text-lg md:text-xl text-muted-foreground font-light px-2">
+                            Machine Learning Enthusiast <span className="hidden sm:inline">&middot;</span>
+                            <span className="block sm:inline"> Software &amp; Backend Engineer</span>
                         </p>
                     </div>
 
                     {/* Description */}
                     <p className="text-muted-foreground max-w-xl mx-auto leading-relaxed opacity-0 animate-fade-in-delay-2">
-                        4th-year BSIT student passionate about building clean, functional web
-                        and mobile applications. Currently developing AkAI, a machine-learning
-                        Filipino Sign Language assistant, turning ideas into real-world solutions.
+                        4th-year BSIT student who trains machine-learning models and builds the
+                        software and backends that serve them. I designed and shipped AkAI, an
+                        on-device LSTM sign-language model now live on Google Play, and I build
+                        full-stack apps and scalable APIs with Spring Boot, Django, and AWS.
                     </p>
 
                     {/* CTAs */}
