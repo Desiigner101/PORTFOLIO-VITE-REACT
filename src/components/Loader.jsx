@@ -24,6 +24,7 @@ export const Loader = ({ onDone }) => {
     // progress + boot-log driver
     useEffect(() => {
         let p = 0;
+        let t1, t2;
         const id = setInterval(() => {
             p += Math.random() * 11 + 5;
             if (p >= 100) {
@@ -31,14 +32,14 @@ export const Loader = ({ onDone }) => {
                 clearInterval(id);
                 setProgress(100);
                 setLine(BOOT.length - 1);
-                setTimeout(() => setLeaving(true), 550);
-                setTimeout(() => onDone && onDone(), 1250);
+                t1 = setTimeout(() => setLeaving(true), 550);
+                t2 = setTimeout(() => onDone && onDone(), 1250);
                 return;
             }
             setProgress(p);
             setLine(Math.min(BOOT.length - 2, Math.floor((p / 100) * (BOOT.length - 1))));
         }, 300);
-        return () => clearInterval(id);
+        return () => { clearInterval(id); clearTimeout(t1); clearTimeout(t2); };
     }, [onDone]);
 
     // canvas neural-network animation
