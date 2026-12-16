@@ -78,9 +78,11 @@
     .skills-grid .cat { font-weight: 700; font-size: 12.5px; }
     .skills-grid .list { color: var(--muted); }
 
-    /* Two-column grid for secondary projects (uses horizontal space) */
-    .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
-    .proj-grid .entry { margin-bottom: 0; }
+    /* Secondary projects — single column so ATS parsers read them in order.
+       Stays compact via tight spacing rather than side-by-side columns. */
+    .proj-grid { display: block; }
+    .proj-grid .entry { margin-bottom: 5px; }
+    .proj-grid .entry:last-child { margin-bottom: 0; }
     .proj-compact .entry-title { font-size: 12.5px; }
     .proj-compact .entry-date { font-size: 11px; }
 
@@ -89,11 +91,36 @@
 
     a.link { color: var(--accent); text-decoration: none; }
 
+    /* Certifications — grouped, scannable rows */
+    .cert-group { margin-bottom: 4px; }
+    .cert-group:last-child { margin-bottom: 0; }
+    .cert-group .group-label {
+        font-weight: 700; font-size: 10.5px; text-transform: uppercase;
+        letter-spacing: 1px; color: var(--accent); margin-bottom: 1px;
+    }
+    .cert-row {
+        display: flex; justify-content: space-between; align-items: baseline;
+        gap: 12px; padding: 0;
+    }
+    .cert-row .cert-name { color: var(--ink); }
+    .cert-row .cert-name b { font-weight: 700; }
+    .cert-row .cert-name .issuer { color: var(--muted); }
+    .cert-row .cert-date { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+    .cert-inline { color: var(--muted); }
+    .cert-inline b { color: var(--ink); font-weight: 700; }
+
     @media print {
-        body { background: #fff; padding: 0; font-size: 11.5px; line-height: 1.24; }
+        body { background: #fff; padding: 0; font-size: 11px; line-height: 1.18; }
         .page { box-shadow: none; max-width: 100%; padding: 0; }
-        @page { margin: 10mm 12mm; size: A4; }
-        section { page-break-inside: avoid; }
+        @page { margin: 7mm 11mm; size: A4; }
+        section { margin-bottom: 5px; }
+        h2 { margin-bottom: 4px; padding-bottom: 2px; }
+        header { padding-bottom: 6px; margin-bottom: 7px; }
+        .entry { margin-bottom: 5px; }
+        .entry ul { margin-top: 1px; }
+        .entry li { margin-bottom: 0; }
+        .proj-grid .entry { margin-bottom: 4px; }
+        .summary { line-height: 1.22; }
     }
 </style>
 </head>
@@ -111,7 +138,7 @@
             <span class="sep">|</span>
             <span>Cebu City, Philippines</span>
             <span class="sep">|</span>
-            <a href="https://github.com/desiigner101">github.com/desiigner101</a>
+            <a href="https://desiignerportfolio.vercel.app/">desiignerportfolio.vercel.app</a>
             <span class="sep">|</span>
             <a href="https://www.linkedin.com/in/kervingino-sarsonas/">linkedin.com/in/kervingino-sarsonas</a>
         </div>
@@ -212,9 +239,8 @@
                     <div class="entry-date">Systems Integration</div>
                 </div>
                 <p class="desc">
-                    Full-stack invoicing with 10 templates, email/PDF generation, and Stripe
-                    subscriptions. React + Vite web and native Kotlin (MVP) Android, on a Spring
-                    Boot + MongoDB Atlas API.
+                    Full-stack invoicing platform (web + native Android) with 10 templates, email/PDF
+                    generation, and Stripe subscriptions on a shared Spring Boot + MongoDB API.
                 </p>
                 <p class="tags">React • Vite • Kotlin • Spring Boot • MongoDB • Stripe</p>
             </div>
@@ -225,8 +251,8 @@
                     <div class="entry-date">Full-Stack</div>
                 </div>
                 <p class="desc">
-                    Responsive financial-tracking app with interactive dashboards, visualizations,
-                    and dynamic filters. React + Vite frontend, Spring Boot backend, PostgreSQL.
+                    Financial-tracking app with interactive dashboards, visualizations, and dynamic
+                    filters. React + Vite frontend, Spring Boot backend, PostgreSQL.
                 </p>
                 <p class="tags">Spring Boot • React • Vite • Java • PostgreSQL</p>
             </div>
@@ -281,15 +307,33 @@
     <!-- ===== CERTIFICATIONS ===== -->
     <section>
         <h2>Certifications</h2>
-        <div class="skills-grid">
-            <div class="cat">AWS</div>
-            <div class="list">AWS Academy Graduate &ndash; Cloud Foundations (2026) &nbsp;&bull;&nbsp; EC2, RDS, S3, VPC</div>
 
-            <div class="cat">Programming</div>
-            <div class="list">CITU Java Object-Oriented Programming Certification &ndash; CodeChum (2025)</div>
+        <div class="cert-group">
+            <div class="group-label">AWS Academy &mdash; Amazon Web Services Training &amp; Certification</div>
+            <div class="cert-row">
+                <span class="cert-name"><b>AWS Academy Graduate &ndash; Cloud Architecting</b></span>
+                <span class="cert-date">Dec 2026</span>
+            </div>
+            <div class="cert-row">
+                <span class="cert-name"><b>AWS Academy Graduate &ndash; Cloud Foundations</b></span>
+                <span class="cert-date">Oct 2026</span>
+            </div>
+            <div class="cert-row">
+                <span class="cert-name"><b>AWS Academy Graduate &ndash; Generative AI Foundations</b></span>
+                <span class="cert-date">Oct 2026</span>
+            </div>
+        </div>
 
-            <div class="cat">Other</div>
-            <div class="list">CMAS Open Water Scuba Diver (2023)</div>
+        <div class="cert-group">
+            <div class="group-label">Programming &amp; Other</div>
+            <div class="cert-row">
+                <span class="cert-name"><b>Java Object-Oriented Programming</b> <span class="issuer">&ndash; CodeChum &bull; CIT-U</span></span>
+                <span class="cert-date">2025</span>
+            </div>
+            <div class="cert-row">
+                <span class="cert-name"><b>CMAS Open Water Scuba Diver</b></span>
+                <span class="cert-date">2023</span>
+            </div>
         </div>
     </section>
 
