@@ -58,16 +58,16 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --primary: 210 90% 60%;
+    --background: 215 28% 91%;
+    --foreground: 222 40% 16%;
+    --card: 210 30% 96%;
+    --primary: 200 85% 42%;
     --primary-foreground: 210 40% 98%;
-    --muted: 210 40% 93%;
-    --muted-foreground: 215 25% 50%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --border: 217 32% 88%;
+    --muted: 214 24% 85%;
+    --muted-foreground: 216 18% 42%;
+    --secondary: 213 26% 88%;
+    --secondary-foreground: 222 40% 16%;
+    --border: 216 22% 78%;
   }
 
   .dark {
@@ -240,6 +240,13 @@
   margin: 0 auto;
   padding: 0;
   text-align: center;
+}
+
+/* ML custom cursor: hide the native cursor while active (desktop only).
+   Inputs keep a caret so typing still feels right. */
+body.ml-cursor-active,
+body.ml-cursor-active * {
+  cursor: none !important;
 }
 
 /* keep anchored sections clear of the floating navbar on jump-to */
