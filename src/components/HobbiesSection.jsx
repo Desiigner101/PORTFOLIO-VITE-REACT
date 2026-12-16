@@ -1,23 +1,14 @@
 import { useState, useEffect } from "react";
-import { Cpu, Gamepad2, MemoryStick, HardDrive, Fan, Zap, CircuitBoard, MonitorPlay, X, Maximize2, ChevronLeft, ChevronRight, Leaf, Waves, Users, ExternalLink, Dumbbell } from "lucide-react";
+import { Cpu, Gamepad2, X, Maximize2, ChevronLeft, ChevronRight, Leaf, Waves, Users, ExternalLink, Dumbbell, Wrench, Gauge, Lightbulb } from "lucide-react";
 
 // ----- PC build data -----
 const pcBanner = { src: "/pc/cooler.jpg", alt: "DeepCool AK620 Digital SE cooler installed on the board" };
 const pcGallery = [
-    { src: "/pc/internals.jpg", alt: "Inside my build: ASUS ROG board and RTX 5060" },
+    { src: "/pc/internals.jpg", alt: "Inside my build: ASUS PRIME B450M board and RTX 5060" },
     { src: "/pc/setup.jpg", alt: "My desk setup running" },
     { src: "/pc/gpu.jpg", alt: "Me holding the ASUS DUAL RTX 5060" },
 ];
 const pcPhotos = [pcBanner, ...pcGallery];
-
-const specs = [
-    { icon: MonitorPlay, part: "GPU", value: "ASUS DUAL RTX 5060 OC 8GB" },
-    { icon: CircuitBoard, part: "Motherboard", value: "ASUS ROG" },
-    { icon: MemoryStick, part: "Memory", value: "T-Force Vulcan Z DDR4" },
-    { icon: HardDrive, part: "Storage", value: "Kingston NV2 NVMe SSD" },
-    { icon: Fan, part: "Cooling", value: "DeepCool AK620 Digital SE" },
-    { icon: Zap, part: "Power", value: "SilverStone 600W 80+" },
-];
 
 // ----- Environmental advocacy data -----
 const envBanner = { src: "/env/group.jpg", alt: "Volunteer group after a coastal clean-up drive" };
@@ -240,29 +231,30 @@ export const HobbiesSection = () => {
                         </span>
                     </button>
 
-                    {/* Spec sheet */}
+                    {/* What I love about it */}
                     <div className="p-5 sm:p-7 border-t border-border">
                         <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
-                            Build Spec Sheet
+                            Why I Love It
                         </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                            {specs.map(({ icon: Icon, part, value }) => (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            {[
+                                { icon: Wrench, title: "The hands-on craft", desc: "Planning a build, picking parts that fit together, then assembling it myself." },
+                                { icon: Gauge, title: "Tuning for performance", desc: "Dialing in airflow, temps, and cable management until it runs clean and quiet." },
+                                { icon: Lightbulb, title: "Problem solving", desc: "Diagnosing issues and learning how every component actually works together." },
+                            ].map(({ icon: Icon, title, desc }) => (
                                 <div
-                                    key={part}
-                                    className="flex items-start gap-3 rounded-xl border border-border bg-card/40 p-3.5 transition-colors duration-300 hover:border-primary/50"
+                                    key={title}
+                                    className="group/why flex flex-col items-center text-center rounded-2xl border border-border bg-card/40 p-5 transition-all duration-300 hover:border-primary/50 hover:bg-card/70 hover:-translate-y-0.5"
                                 >
-                                    <div className="p-2 rounded-lg bg-primary/10 flex-shrink-0">
-                                        <Icon className="h-4 w-4 text-primary" />
+                                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20 transition-colors group-hover/why:bg-primary/20">
+                                        <Icon className="h-5 w-5 text-primary" />
                                     </div>
-                                    <div className="min-w-0">
-                                        <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{part}</p>
-                                        <p className="text-sm font-medium text-foreground leading-snug">{value}</p>
-                                    </div>
+                                    <p className="text-sm font-semibold text-foreground mb-1.5">{title}</p>
+                                    <p className="text-xs text-muted-foreground leading-relaxed max-w-[22ch]">{desc}</p>
                                 </div>
                             ))}
                         </div>
 
-                        {/* Gallery filmstrip */}
                         <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mt-7 mb-3">
                             Build Gallery
                         </p>
