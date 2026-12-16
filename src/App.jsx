@@ -1,11 +1,16 @@
+import { useState } from "react";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
+import { Loader } from "./components/Loader";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 function App() {
+  const [loading, setLoading] = useState(true);
+
   return (
     <>
-    
+    {loading && <Loader onDone={() => setLoading(false)} />}
+
     <BrowserRouter>
       <Routes>
         <Route index element={<Home />} />
